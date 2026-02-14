@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="mb-4">
+        <h2 class="page-title">Расчет стоимости заказа к началу учебного года</h2>
+        <p style="color: #696969;">Выберите необходимые товары и укажите количество для расчета общей стоимости заказа.</p>
+    </div>
+
+    {% if not calculated %}
+    <!-- Форма выбора товаров -->
+    <form method="POST">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Тип</th>
+                        <th>Название товара</th>
+                        <th>Артикул</th>
+                        <th>Поставщик</th>
+                        <th>Цена за ед.</th>
+                        <th>Количество</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>{{ product.product_type_name or 'Без типа' }}</td>
+                        <td><strong>{{ product.product_name }}</strong></td>
+                        <td>{{ product.article }}</td>
+                        <td>{{ product.supplier_name or 'Не указан' }}</td>
+                        <td>{{ "%.2f"|format(product.unit_price) }} ₽</td>
+                        <td>
+                            <input type="number" 
+                                   name="quantity_{{ product.id }}" 
+                                   class="form-control" 
+                                   min="0" 
+                                   value="0" 
+                                   style="width: 100px;">
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-action" style="min-width: 250px;">
+                <i class="fas fa-calculator"></i> Рассчитать стоимость
+            </button>
+        </div>
+    </form>
+    {% else %}
+    <!-- Результат расчета -->
+    <div class="alert alert-success">
+        <h4><i class="fas fa-check-circle"></i> Расчет выполнен успешно!</h4>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if order_items %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Название товара</th>
+                    <th>Артикул</th>
+                    <th>Цена за ед.</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order_items %}
+                <tr>
+                    <td><strong>{{ item.product.product_name }}</strong></td>
+                    <td>{{ item.product.article }}</td>
+                    <td>{{ "%.2f"|format(item.product.unit_price) }} ₽</td>
+                    <td>{{ item.quantity }}</td>
+                    <td><strong>{{ "%.2f"|format(item.item_cost) }} ₽</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="text-end"><strong>ИТОГО:</strong></td>
+                    <td><strong style="font-size: 1.3em; color: #696969;">{{ "%.2f"|format(total_cost) }} ₽</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <!-- Форма для сохранения заказа -->
+    <div class="item-card mt-4">
+        <h4 style="color: #696969; margin-bottom: 20px;">Сохранить заказ</h4>
+        <form method="POST" action="{{ url_for('save_order') }}">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="customer_name" class="form-label">Имя заказчика *</label>
+                    <input type="text" class="form-control" id="customer_name" name="customer_name" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="school_name" class="form-label">Название школы *</label>
+                    <input type="text" class="form-control" id="school_name" name="school_name" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="contact_phone" class="form-label">Контактный телефон</label>
+                    <input type="tel" class="form-control" id="contact_phone" name="contact_phone" placeholder="+7 (___) ___-__-__">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="notes" class="form-label">Примечания</label>
+                    <textarea class="form-control" id="notes" name="notes" rows="2"></textarea>
+                </div>
+            </div>
+
+            <!-- Скрытые поля с данными о товарах -->
+            {% for item in order_items %}
+            <input type="hidden" name="item_quantity_{{ item.product_id }}" value="{{ item.quantity }}">
+            <input type="hidden" name="item_price_{{ item.product_id }}" value="{{ item.product.unit_price }}">
+            {% endfor %}
+
+            <div class="text-center mt-3">
+                <button type="submit" class="btn btn-primary btn-action" style="min-width: 200px;">
+                    <i class="fas fa-save"></i> Сохранить заказ
+                </button>
+                <a href="{{ url_for('calculate_order') }}" class="btn btn-secondary btn-action">
+                    <i class="fas fa-arrow-left"></i> Новый расчет
+                </a>
+            </div>
+        </form>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i> Вы не выбрали ни одного товара
+    </div>
+    <div class="text-center mt-4">
+        <a href="{{ url_for('calculate_order') }}" class="btn btn-secondary btn-action">
+            <i class="fas fa-arrow-left"></i> Новый расчет
+        </a>
+    </div>
+    {% endif %}
+    {% endif %}
+{% endblock %}

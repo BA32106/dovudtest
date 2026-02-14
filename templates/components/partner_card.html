@@ -1,0 +1,73 @@
+<div class="col-12">
+    <div class="partner-card">
+        <!-- Первая строка: Тип | Наименование и Скидка -->
+        <div class="partner-header">
+            <div class="partner-name-line">
+                <span class="partner-type">
+                    {% if partner.partner_type_name %}
+                        {{ partner.partner_type_name }}
+                    {% else %}
+                        Тип не указан
+                    {% endif %}
+                </span>
+                <span class="divider">|</span>
+                <span class="partner-name">{{ partner.name }}</span>
+            </div>
+
+            <div class="discount-info">
+                <span class="discount-badge">
+                    Скидка {{ partner.discount_percent }}%
+                </span>
+                <span class="sales-amount">
+                    {{ partner.total_quantity }} ед.
+                </span>
+            </div>
+        </div>
+
+        <!-- Информация о партнере -->
+        <div class="partner-info-row">
+            <span class="partner-label">Директор:</span>
+            <span class="partner-value">{{ partner.director or 'Не указан' }}</span>
+        </div>
+
+        <div class="partner-info-row">
+            <span class="partner-label">Телефон:</span>
+            <span class="partner-value">
+                {% if partner.phone %}
+                    {{ partner.phone }}
+                {% else %}
+                    Не указан
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="partner-info-row">
+            <span class="partner-label">Рейтинг:</span>
+            <span class="partner-value">
+                <span class="badge rating-badge bg-{{ 'success' if partner.rating >= 4 else 'warning' if partner.rating >= 3 else 'danger' }}">
+                    {{ partner.rating }}
+                </span>
+            </span>
+        </div>
+
+        <div class="partner-info-row">
+            <span class="partner-label">Объем продаж:</span>
+            <span class="partner-value">
+                {{ "%.2f"|format(partner.total_sales) }} руб.
+            </span>
+        </div>
+
+        <!-- Кнопки действий внизу -->
+        <div class="partner-buttons-container">
+            <button class="btn btn-action btn-edit" data-partner-id="{{ partner.id }}">
+                <i class="fas fa-edit"></i> Редактирование
+            </button>
+            <button class="btn btn-action btn-add" data-partner-id="{{ partner.id }}">
+                <i class="fas fa-plus-circle"></i> Добавление продажи
+            </button>
+            <button class="btn btn-action btn-history" data-partner-id="{{ partner.id }}">
+                <i class="fas fa-history"></i> История реализации
+            </button>
+        </div>
+    </div>
+</div>

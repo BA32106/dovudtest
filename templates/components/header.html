@@ -1,0 +1,22 @@
+<div class="header">
+    <div class="logo-container">
+        <h1 class="header-title">📚 Управление канцелярией</h1>
+    </div>
+    <nav style="margin-top: 15px;">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary" style="margin-right: 10px;">
+            <i class="fas fa-box"></i> Товары
+        </a>
+        <a href="{{ url_for('suppliers') }}" class="btn btn-secondary" style="margin-right: 10px;">
+            <i class="fas fa-truck"></i> Поставщики
+        </a>
+        <a href="{{ url_for('product_types') }}" class="btn btn-secondary" style="margin-right: 10px;">
+            <i class="fas fa-tags"></i> Типы товаров
+        </a>
+        <a href="{{ url_for('orders_list') }}" class="btn btn-secondary" style="margin-right: 10px;">
+            <i class="fas fa-file-invoice"></i> Заказы
+        </a>
+        <a href="{{ url_for('calculate_order') }}" class="btn btn-primary">
+            <i class="fas fa-calculator"></i> Новый заказ
+        </a>
+    </nav>
+</div>

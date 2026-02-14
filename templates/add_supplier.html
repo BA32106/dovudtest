@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить поставщика - Канцелярия{% endblock %}
+
+{% block content %}
+    <h2 class="page-title">Добавить нового поставщика</h2>
+
+    <div class="card">
+        <form method="POST" id="supplierForm">
+            <div class="row">
+                <!-- Основная информация -->
+                <div class="col-md-6">
+                    <h4 style="color: #696969; margin-bottom: 20px;">Основная информация</h4>
+                    
+                    <div class="form-group">
+                        <label for="name">Название поставщика <span style="color: red;">*</span></label>
+                        <input type="text" class="form-control" id="name" name="name" 
+                               placeholder="Например: ООО Канцтовары+" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact_person">Контактное лицо</label>
+                        <input type="text" class="form-control" id="contact_person" name="contact_person" 
+                               placeholder="Например: Иванов Иван Иванович">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" 
+                               placeholder="Например: info@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="text" class="form-control" id="phone" name="phone" 
+                               placeholder="Например: +7 (999) 123-45-67">
+                    </div>
+                </div>
+
+                <!-- Дополнительная информация -->
+                <div class="col-md-6">
+                    <h4 style="color: #696969; margin-bottom: 20px;">Дополнительная информация</h4>
+
+                    <div class="form-group">
+                        <label for="address">Адрес</label>
+                        <textarea class="form-control" id="address" name="address" rows="3" 
+                                  placeholder="Например: г. Москва, ул. Ленина, д. 1"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inn">ИНН</label>
+                        <input type="text" class="form-control" id="inn" name="inn" 
+                               placeholder="Например: 1234567890" maxlength="12">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rating">Рейтинг (0-10)</label>
+                        <input type="number" class="form-control" id="rating" name="rating" 
+                               value="0" step="0.1" min="0" max="10" placeholder="0.0">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопки -->
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary btn-action">
+                    <i class="fas fa-save"></i> Сохранить поставщика
+                </button>
+                <a href="{{ url_for('suppliers') }}" class="btn btn-secondary btn-action">
+                    <i class="fas fa-times"></i> Отмена
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Валидация формы
+        document.getElementById('supplierForm').addEventListener('submit', function(e) {
+            const rating = parseFloat(document.getElementById('rating').value);
+            
+            if (rating < 0 || rating > 10) {
+                e.preventDefault();
+                alert('Рейтинг должен быть от 0 до 10!');
+                return false;
+            }
+        });
+    </script>
+{% endblock %}

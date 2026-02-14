@@ -1,0 +1,4 @@
+Введите имя файла с партнерами: Partners_import.xlsx
+Введите имя файла с типами продукции: Product_type_import.xlsx
+Введите имя файла с продуктами: Products_import.xlsx
+Введите имя файла с продажами: Partner_products_import.xlsx

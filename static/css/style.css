@@ -1,0 +1,294 @@
+/* Основные стили с шрифтом Calibri */
+body {
+    font-family: Calibri, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #F5F5F5;
+    margin: 0;
+    padding: 0;
+}
+
+.main-container {
+    background-color: #F5F5F5;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.header {
+    background-color: #696969;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+}
+
+.header-title {
+    font-size: 2.2em;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.page-title {
+    color: #696969;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* Карточки товаров/поставщиков */
+.item-card {
+    border: 2px solid #E0E0E0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.item-card:hover {
+    border-color: #696969;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #E0E0E0;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.item-name-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.item-type {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #696969;
+    background: #E0E0E0;
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+
+.item-name {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #696969;
+    margin: 0;
+}
+
+.divider {
+    color: #E0E0E0;
+    font-weight: bold;
+    font-size: 1.4em;
+}
+
+.price-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.price-badge {
+    font-size: 1.2em;
+    padding: 8px 16px;
+    border-radius: 25px;
+    background-color: #696969;
+    color: white;
+    font-weight: 600;
+}
+
+.stock-amount {
+    font-size: 1em;
+    color: #696969;
+    font-weight: 500;
+}
+
+.item-info-row {
+    margin-bottom: 0;
+    padding: 6px 0;
+    line-height: 1.4;
+}
+
+.item-label {
+    font-weight: 600;
+    color: #696969;
+    min-width: 120px;
+    display: inline-block;
+    font-size: 1em;
+}
+
+.item-value {
+    font-size: 1em;
+    color: #696969;
+}
+
+.item-buttons-container {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-start;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid #E0E0E0;
+}
+
+.btn-action {
+    padding: 10px 20px;
+    font-size: 0.95em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 180px;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: #696969;
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #E0E0E0;
+    color: #696969;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #555555;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #CCCCCC;
+    color: #696969;
+}
+
+.rating-badge {
+    font-size: 0.9em;
+    padding: 6px 12px;
+    border-radius: 15px;
+    background-color: #E0E0E0;
+    color: #696969;
+}
+
+.alert {
+    border-radius: 10px;
+    border: 2px solid #E0E0E0;
+    background-color: #F5F5F5;
+    color: #696969;
+}
+
+.alert-success {
+    border-color: #696969;
+    background-color: #E0E0E0;
+}
+
+.item-info-row:last-child {
+    margin-bottom: 10px;
+}
+
+/* Стили для таблиц */
+.table-responsive {
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: white;
+}
+
+.table {
+    margin-bottom: 0;
+    font-family: Calibri, sans-serif;
+}
+
+.table th {
+    background-color: #696969;
+    color: white;
+    font-weight: 600;
+    padding: 12px;
+    text-align: center;
+}
+
+.table td {
+    padding: 10px;
+    text-align: center;
+    vertical-align: middle;
+    color: #696969;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #F5F5F5;
+}
+
+.table-striped tbody tr:hover {
+    background-color: #E0E0E0;
+}
+
+.table tfoot {
+    background-color: #E0E0E0;
+    font-weight: 600;
+}
+
+.table tfoot td {
+    border-top: 2px solid #696969;
+}
+
+.text-end {
+    text-align: right !important;
+}
+
+/* Формы */
+.form-control, .form-select {
+    border: 2px solid #E0E0E0;
+    border-radius: 8px;
+    padding: 10px;
+    font-family: Calibri, sans-serif;
+    color: #696969;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #696969;
+    box-shadow: 0 0 0 0.2rem rgba(105, 105, 105, 0.25);
+}
+
+.form-label {
+    font-weight: 600;
+    color: #696969;
+    margin-bottom: 8px;
+}
+
+/* Адаптивность для таблицы */
+@media (max-width: 768px) {
+    .table-responsive {
+        font-size: 0.9em;
+    }
+
+    .table th, .table td {
+        padding: 6px;
+    }
+}

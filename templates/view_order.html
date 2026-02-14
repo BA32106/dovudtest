@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="mb-4">
+        <a href="{{ url_for('orders_list') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Назад к списку
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Информация о заказе -->
+    <div class="item-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="page-title" style="margin: 0;">Заказ {{ order.order_number }}</h2>
+            <span class="badge" style="font-size: 1.1em; padding: 10px 20px; background-color: 
+                {% if order.status == 'Новый' %}#696969
+                {% elif order.status == 'В обработке' %}#FFA500
+                {% elif order.status == 'Выполнен' %}#28a745
+                {% elif order.status == 'Отменен' %}#dc3545
+                {% else %}#6c757d{% endif %}; color: white;">
+                {{ order.status }}
+            </span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="item-info-row">
+                    <span class="item-label">Дата заказа:</span>
+                    <span class="item-value">{{ order.order_date }}</span>
+                </div>
+                <div class="item-info-row">
+                    <span class="item-label">Заказчик:</span>
+                    <span class="item-value">{{ order.customer_name or '—' }}</span>
+                </div>
+                <div class="item-info-row">
+                    <span class="item-label">Школа:</span>
+                    <span class="item-value">{{ order.school_name or '—' }}</span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="item-info-row">
+                    <span class="item-label">Телефон:</span>
+                    <span class="item-value">{{ order.contact_phone or '—' }}</span>
+                </div>
+                <div class="item-info-row">
+                    <span class="item-label">Создан:</span>
+                    <span class="item-value">{{ order.created_at }}</span>
+                </div>
+                {% if order.notes %}
+                <div class="item-info-row">
+                    <span class="item-label">Примечания:</span>
+                    <span class="item-value">{{ order.notes }}</span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Состав заказа -->
+    <div class="item-card mt-4">
+        <h4 style="color: #696969; margin-bottom: 20px;">Состав заказа</h4>
+        
+        {% if items %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Тип</th>
+                        <th>Название товара</th>
+                        <th>Артикул</th>
+                        <th>Цена за ед.</th>
+                        <th>Количество</th>
+                        <th>Сумма</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>{{ item.product_type_name or '—' }}</td>
+                        <td><strong>{{ item.product_name }}</strong></td>
+                        <td>{{ item.article }}</td>
+                        <td>{{ "%.2f"|format(item.unit_price) }} ₽</td>
+                        <td>{{ item.quantity }}</td>
+                        <td><strong>{{ "%.2f"|format(item.total_price) }} ₽</strong></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="5" class="text-end"><strong>ИТОГО:</strong></td>
+                        <td><strong style="font-size: 1.3em; color: #696969;">{{ "%.2f"|format(order.total_cost) }} ₽</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> Заказ не содержит товаров
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Изменение статуса -->
+    <div class="item-card mt-4">
+        <h4 style="color: #696969; margin-bottom: 20px;">Изменить статус заказа</h4>
+        <form method="POST" action="{{ url_for('change_order_status', order_id=order.id) }}" class="row g-3 align-items-end">
+            <div class="col-md-6">
+                <label for="status" class="form-label">Выберите новый статус:</label>
+                <select class="form-select" id="status" name="status" required>
+                    <option value="Новый" {% if order.status == 'Новый' %}selected{% endif %}>🔵 Новый</option>
+                    <option value="В обработке" {% if order.status == 'В обработке' %}selected{% endif %}>🟠 В обработке</option>
+                    <option value="Выполнен" {% if order.status == 'Выполнен' %}selected{% endif %}>🟢 Выполнен</option>
+                    <option value="Отменен" {% if order.status == 'Отменен' %}selected{% endif %}>🔴 Отменен</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sync-alt"></i> Изменить статус
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Действия -->
+    <div class="text-center mt-4">
+        <a href="{{ url_for('orders_list') }}" class="btn btn-secondary btn-action">
+            <i class="fas fa-list"></i> К списку заказов
+        </a>
+        <a href="{{ url_for('edit_order', order_id=order.id) }}" class="btn btn-primary btn-action">
+            <i class="fas fa-edit"></i> Редактировать заказ
+        </a>
+        <a href="{{ url_for('calculate_order') }}" class="btn btn-primary btn-action">
+            <i class="fas fa-plus"></i> Создать новый заказ
+        </a>
+        <button type="button" class="btn btn-action" style="background-color: #dc3545; color: white;" 
+                onclick="if(confirm('Вы уверены, что хотите удалить этот заказ?')) { document.getElementById('deleteForm').submit(); }">
+            <i class="fas fa-trash"></i> Удалить заказ
+        </button>
+    </div>
+
+    <!-- Скрытая форма для удаления -->
+    <form id="deleteForm" method="POST" action="{{ url_for('delete_order', order_id=order.id) }}" style="display: none;">
+    </form>
+{% endblock %}

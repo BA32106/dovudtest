@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="mb-4">
+        <a href="{{ url_for('view_order', order_id=order.id) }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Назад к заказу
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <h2 class="page-title">Редактирование заказа {{ order.order_number }}</h2>
+
+    <form method="POST">
+        <!-- Информация о заказчике -->
+        <div class="item-card">
+            <h4 style="color: #696969; margin-bottom: 20px;">Информация о заказчике</h4>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="customer_name" class="form-label">Имя заказчика *</label>
+                    <input type="text" class="form-control" id="customer_name" name="customer_name" 
+                           value="{{ order.customer_name }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="school_name" class="form-label">Название школы *</label>
+                    <input type="text" class="form-control" id="school_name" name="school_name" 
+                           value="{{ order.school_name }}" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="contact_phone" class="form-label">Контактный телефон</label>
+                    <input type="tel" class="form-control" id="contact_phone" name="contact_phone" 
+                           value="{{ order.contact_phone or '' }}" placeholder="+7 (___) ___-__-__">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="notes" class="form-label">Примечания</label>
+                    <textarea class="form-control" id="notes" name="notes" rows="3">{{ order.notes or '' }}</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Выбор товаров -->
+        <div class="item-card mt-4">
+            <h4 style="color: #696969; margin-bottom: 20px;">Состав заказа</h4>
+            <p style="color: #696969;">Измените количество товаров или добавьте новые позиции.</p>
+            
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Тип</th>
+                            <th>Название товара</th>
+                            <th>Артикул</th>
+                            <th>Цена за ед.</th>
+                            <th>Количество</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <td>{{ product.product_type_name or '—' }}</td>
+                            <td><strong>{{ product.product_name }}</strong></td>
+                            <td>{{ product.article }}</td>
+                            <td>{{ "%.2f"|format(product.unit_price) }} ₽</td>
+                            <td>
+                                <input type="number" 
+                                       name="item_quantity_{{ product.id }}" 
+                                       class="form-control" 
+                                       min="0" 
+                                       value="{{ order_quantities.get(product.id, 0) }}" 
+                                       style="width: 100px;">
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-action" style="min-width: 200px;">
+                <i class="fas fa-save"></i> Сохранить изменения
+            </button>
+            <a href="{{ url_for('view_order', order_id=order.id) }}" class="btn btn-secondary btn-action">
+                <i class="fas fa-times"></i> Отмена
+            </a>
+        </div>
+    </form>
+{% endblock %}

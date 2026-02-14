@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="page-title">Список поставщиков</h2>
+        <a href="{{ url_for('add_supplier') }}" class="btn btn-primary btn-action">
+            <i class="fas fa-plus"></i> Добавить поставщика
+        </a>
+    </div>
+
+    {% if suppliers %}
+        <div class="row">
+            {% for supplier in suppliers %}
+            <div class="col-md-6">
+                <div class="item-card">
+                    <div class="item-header">
+                        <h3 class="item-name">{{ supplier.name }}</h3>
+                        <div class="rating-badge">
+                            <i class="fas fa-star"></i> {{ "%.1f"|format(supplier.rating) }}
+                        </div>
+                    </div>
+                    
+                    <div class="item-info-row">
+                        <span class="item-label">Контактное лицо:</span>
+                        <span class="item-value">{{ supplier.contact_person or 'Не указано' }}</span>
+                    </div>
+                    
+                    <div class="item-info-row">
+                        <span class="item-label">Email:</span>
+                        <span class="item-value">{{ supplier.email or 'Не указан' }}</span>
+                    </div>
+                    
+                    <div class="item-info-row">
+                        <span class="item-label">Телефон:</span>
+                        <span class="item-value">{{ supplier.phone or 'Не указан' }}</span>
+                    </div>
+                    
+                    <div class="item-info-row">
+                        <span class="item-label">Адрес:</span>
+                        <span class="item-value">{{ supplier.address or 'Не указан' }}</span>
+                    </div>
+                    
+                    <div class="item-info-row">
+                        <span class="item-label">ИНН:</span>
+                        <span class="item-value">{{ supplier.inn or 'Не указан' }}</span>
+                    </div>
+                    
+                    <div class="item-info-row">
+                        <span class="item-label">Товаров в каталоге:</span>
+                        <span class="item-value"><strong>{{ supplier.products_count }}</strong></span>
+                    </div>
+                    
+                    <!-- Кнопки управления поставщиком -->
+                    <div class="mt-3 text-center">
+                        <a href="{{ url_for('edit_supplier', supplier_id=supplier.id) }}" class="btn btn-sm btn-warning">
+                            <i class="fas fa-edit"></i> Редактировать
+                        </a>
+                        <form method="POST" action="{{ url_for('delete_supplier', supplier_id=supplier.id) }}" 
+                              style="display: inline;" onsubmit="return confirm('Вы уверены, что хотите удалить поставщика \'{{ supplier.name }}\'?');">
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                <i class="fas fa-trash"></i> Удалить
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> Нет данных о поставщиках
+        </div>
+    {% endif %}
+{% endblock %}
